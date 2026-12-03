@@ -929,9 +929,9 @@
 
                     {selectedWork && (
                         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white" onClick={() => setSelectedWork(null)}>
-                            <button className="absolute top-6 right-6 p-4 hover:bg-neutral-50 rounded-full z-[110]">
-                                <Icon name="X" size={32} className="text-neutral-300 hover:text-black" />
-                            </button>
+                            <button className="absolute top-6 left-6 p-4 hover:bg-neutral-50 rounded-full z-[110]">
+								<Icon name="ArrowLeft" size={32} className="text-neutral-500 hover:text-black" />
+							</button>
                             <div className="w-full h-full overflow-y-auto px-6 py-24 flex justify-center items-start md:items-center" onClick={(e) => e.stopPropagation()}>
                                 <div className="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-start">
                                     <div className="bg-neutral-50 shadow-2xl overflow-hidden"><img src={selectedWork.imageUrl} alt={selectedWork.title} className="w-full h-auto object-contain max-h-[85vh]" /></div>
