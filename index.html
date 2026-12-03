@@ -6,13 +6,13 @@
 
     <title>김준영 - 은혜의 단비</title>
 
-    <meta name="description" content="은혜의 단비 - 김준영 작가 공식 웹사이트입니다.">
+    <meta name="description" content="화가 김준영의 공식 웹사이트입니다.">
     <meta name="keywords" content="화가, 김준영, 미술 작품, 미술, 갤러리, 예술가, 은혜의 단비">
     <meta name="author" content="김준영">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="http://kimjunyoung.kro.kr/">
-    <meta property="og:title" content="김준영 작가 - 은혜의 단비">
+    <meta property="og:title" content="화가 김준영 공식 사이트">
     <meta property="og:description" content="은혜의 단비 - 김준영 작가의 온라인 갤러리에 초대합니다.">
     <meta property="og:image" content="images/2.jpg"> <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="화가 김준영 공식 사이트">
@@ -41,6 +41,7 @@
 <body>
     <div id="root"></div>
 
+    <script src="columns.js"></script>
     <script type="text/babel">
         const { useState, useMemo, useEffect } = React;
 
@@ -54,6 +55,7 @@
             const [activeSection, setActiveSection] = useState('gallery');
             const [activeReviewTab, setActiveReviewTab] = useState(0);
             const [activeColumnIdx, setActiveColumnIdx] = useState(0);
+            const [columnYearFilter, setColumnYearFilter] = useState('All');
             const [newsFilter, setNewsFilter] = useState('All');
             const [filter, setFilter] = useState('All');
             const [showScrollTop, setShowScrollTop] = useState(false);
@@ -190,66 +192,16 @@
   { id: 97, year: "", title: "98", info: "", description: "", imageUrl: "images/98.jpg", thumbUrl: "thumb/98.jpg" }
 ];
 
-            const columns = [
-                {
-                    id: 1,
-                    title: "은혜의 단비 - 어울림",
-                    date: "2024.05",
-                    category: "미술 칼럼",
-                    content:  `내가 그들에게 복을 내리고 내 산 사방에 복을 내리며 때를 따라 소낙비를 내리되 복된 소낙비를 내리리라 (에스겔 34:26)
-
-저의 그림의 주제는 '사랑의 비-하나님의 은혜'입니다. 어느 곳에나 내리는 비를 바라보며 주님의 사랑을 느낍니다. 때를 따라 내려주시는 은혜의 단비로 나무는 싹을 내고 키가 자라 아름다운 열매를 맺습니다. 비가 나무에게 절대적이듯이 인간인 우리에게는 하나님의 사랑이 절대적입니다. 예수님의 십자가로 우리는 구원받았고 새 생명을 얻었습니다. 주님 없이 우리는 살 수 없습니다.
-
-그 사랑을 표현하기 위해 비를 상징하는 마티에르(질감)를 사용합니다. 밑 작업은 저에게 가장 중요한 작업입니다. 작업하기 전 오늘 주신 말씀을 다시 읽고 찬양을 하며 성령님과 함께 작업하기를 기도합니다. 비의 질감을 나타내기 위해 캔버스에 메디움을 나이프로 고르게 바르고 붓끝으로 한 줄 한 줄 내려 긋는 작업을 합니다. 이 시간은 하나님이 나 같은 죄인을 택하셔서 영원을 허락하시고 자녀 삼아주심에 감사하고 그 사랑을 묵상하는 예배의 시간입니다.
-
-저는 나무를 좋아합니다. 어려서부터 습관적으로 나무를 많이 그렸습니다. 각양각색의 멋진 조형성을 지닌 나무는 하나님의 예술품입니다. '기다림', '광야의 싯딤나무', '시냇가에 심은 나무', '평안', '찬양하는 나무', '숨결-생명의 노래', '어울림', '함께 찬양' 등 40여 년간의 제 작업은 저의 신앙고백이자 기도입니다. 초기작들은 오롯이 혼자만의 믿음과 주님 앞에 참된 예배자가 되는 작업이었고, 공동체와 소속감이 다른 어떤 복보다 귀한 축복이라는 것을 알게 하신 후, 여러 나무가 어우러져 '함께 찬양'하는 작업들이 나왔습니다.
-
-물질의 부요함과 명예, 권력이 축복이 아니라 하나님께서 저에게 붙여주신 가정, 친구, 공동체 그 소속감이 축복입니다. 그 안에서 서로를 감사하며 의지하고 도와가며 아름답게 어울려 사는 것을 두 개의 나무로 표현하였습니다. 그렇게 사는 우리를 하나님께서 어여삐 보시고 칭찬하실 거라는 마음으로 하늘은 오묘한 빛의 색을 내었고 서로 사이좋게 의지하는 나무에게는 반짝반짝 빛나게 작업하였습니다. (사진으로는 잘 안 보여 아쉽습니다.)
-
-공동체에 대한 말씀을 올려드립니다. 그리고 그림 이미지로 말씀이 떠올려지기를 소망합니다. 서로 사랑하고 귀하게 여기는 우리의 공동체 되기를 기도합니다.
-
-이와 같이 우리 많은 사람이 그리스도 안에서 한 몸이 되어 서로 지체가 되었느니라 우리에게 주신 은혜대로 받은 은사가 각각 다르니 혹 예언이면 믿음의 분수대로, (로마서 12:5-6)
-
-또 형제들아 너희를 권면하노니 규모 없는 자들을 권계하며 마음이 약한 자들을 안위하고 힘이 없는 자들을 붙들어 주며 모든 사람을 대하여 오래 참으라 (데살로니가전서 5:14)
-
-형제들아 내가 우리 주 예수 그리스도의 이름으로 너희를 권하노니 다 같은 말을 하고 너희 가운데 분쟁이 없이 같은 마음과 같은 뜻으로 온전히 합하라 (고린도전서 1:10)
-
-저가 빛 가운데 계신 것 같이 우리도 빛 가운데 행하면 우리가 서로 사귐이 있고 그 아들 예수의 피가 우리를 모든 죄에서 깨끗하게 하실 것이요 (요한1서 1:7)
-
-너희가 짐을 서로 지라 그리하여 그리스도의 법을 성취하라 (갈라디아서 6:2)`,
-                    relatedWorkIds: [1, 2] 
-                },
-				{
-                    id: 2,
-                    title: "성경 속 식물",
-                    date: "2024.06",
-                    category: "미술 칼럼",
-                    content:  `말씀 안에 거하라 - 버드나무 / 싯딤나무
-
-은혜의 단비 위에 나무와 풀을 주로 그리는 작가인 저에게 하나님은 성경 속 식물을 공부하도록 2004년 이스라엘에 다녀오게 하셨습니다. 이집트 광야에서 예루살렘, 갈릴리바다를 거쳐 네오트케두밈이라는 성경 속 식물을 심어놓은 드넓은 야외 식물원을 다니며 보게 하시고 만져보게 하셨습니다. 더구나 이스라엘 땅 여러 곳을 수도 없이 다니시며 연구하여 '성서식물'이라는 책을 내신 전도사님의 세세한 설명을 듣게 하셨고 한국에 와서도 계속 세미나와 여러 책을 통해 공부하게 하셔서 성경 속에 등장하는 식물 하나하나에도 귀한 하나님의 뜻과 섭리가 있음을 알게 하셨습니다. 그 감동을 그림으로 그려 그 속에 숨겨진 하나님의 사랑의 메시지를 나누는 시간이 저에겐 행복이고 사명이자 예배입니다.
-
-큐티(말씀)의 메시지가 있는 성경 속 식물
-
-시냇가에 심은 복된 나무 - 버드나무
-
-복 있는 사람은.. 오직 여호와의 율법을 즐거워하여 그의 율법을 주야로 묵상하는도다 그는 시냇가에 심은 나무가 철을 따라 열매를 맺으며 그 잎사귀가 마르지 아니함 같으니 그가 하는 모든 일이 다 형통하리로다. (시편1:2~3)
-
-우리에게 매일 주시는 말씀 앞에 경건히 주님과의 개별적인 시간을 갖는 믿음의 자녀를 표현한 '시냇가에 심은 나무'의 그림입니다. 시냇가에 심기운 나무는 말씀과 동행하는 믿음의 사람을 의미합니다. 버드나무는 물가에 많습니다. 물가 쪽으로 기울어져 있는 버드나무는 그만큼 물을 좋아합니다. 시편 1편에 나오는 시냇가에 심은 나무는 복 받은 의인을 의미하며, 시내버들들은 물가에서 자라는 복된 나무를 의미합니다. 이사야 44장도 하나님의 복 받을 후손을 시냇가 버들들에 비유했습니다.
-
-첫날에는 너희가 아름다운 나무 실과와 종려가지와 무성한 가지와 시내버들을 취하여 너희 하나님 여호와 앞에서 칠 일 동안 즐거워할 것이라 (레위기 23장 40절).
-
-"대저 내가 갈한 자에게 물을 주며 마른땅에 시내가 흐르게 하며 나의 신을 네 자손에게, 나의 복을 네 후손에게 내리리니 그들이 풀 가운데에서 솟아나기를 시냇가의 버들같이 할 것이라" (이사야 44장 3~4절).
-
-매일 아침 시간을 내어 기도로 하루를 주님께 의탁하며 오늘 주신 말씀을 묵상하는 큐티하는 하나님의 복된 자녀를 버드나무로 표현하며 이 그림을 보는 이들이 시냇가에 심은 나무 같이 말씀으로 인해 형통하길, 늘 푸르길 기도합니다.
-
-말씀의 뿌리 - 거룩한 나무 싯딤나무
-
-광야에 싯딤나무가 서 있습니다. 언약궤(십계명 돌판을 넣은 성궤)를 만들 때 이 나무를 사용하라고 하나님이 명령하신 거룩한 나무입니다. 비가 내리지 않는 척박한 땅, 그 뜨거운 광야에 유일하게 버티고 서 있을 수 있는 이유는 뿌리가 몇 백 미터 또는 몇 천 미터까지 땅 깊이 내려가기 때문입니다. 잎과 가지는 높게 올라가지 않고 가로로 뻗어 스스로 지붕처럼 그늘을 만듭니다. 견디기 어려운 뜨거운 땅에서 싯딤나무를 만나면 동물과 사람에겐 시원한 그늘을 선물하는 이 나무가 너무도 반갑고 고마운 존재입니다.
-
-그 어려운 환경을 버티느라 휘어지고 거칠지만 말씀의 뿌리를 내려 거룩하게 쓰임 받는 나무처럼 살기를, 다른 이를 위해 그늘을 만들어 주는 나무처럼 사는 우리가 되기를 기도합니다. 그 마음을 담아 은혜의 단비가 내리는 질감을 나타내는 작업을 한 후 그 위에 거룩한 나무 싯딤나무를 조금은 더 아름답게 그렸습니다.`,
-                    relatedWorkIds: [3, 4] 
-                }
-            ];
+            const columns = window.COLUMNS_DATA || [];
+            const columnYears = useMemo(() => {
+                const years = Array.from(new Set(columns.map(c => (c.date || '').slice(0, 4)).filter(Boolean)));
+                return ['All', ...years.sort((a, b) => b.localeCompare(a))];
+            }, [columns]);
+            const filteredColumns = useMemo(() => {
+                if (columnYearFilter === 'All') return columns;
+                return columns.filter(c => (c.date || '').startsWith(columnYearFilter));
+            }, [columns, columnYearFilter]);
+            const activeColumn = columns[activeColumnIdx] || columns[0] || null;
 
             const newsItems = [
                 {
@@ -479,53 +431,123 @@
 
                         {/* 2. 칼럼 Section */}
                         {activeSection === 'column' && (
-                            <div className="max-w-4xl mx-auto animate-fade-in space-y-20">
-                                <header className="text-center mb-16 space-y-4">
+                            <div className="max-w-4xl mx-auto animate-fade-in space-y-14">
+                                <header className="text-center mb-12 space-y-4">
                                     <h2 className="text-5xl font-extralight tracking-tight">Column</h2>
-                                    <p className="text-neutral-400 text-xs uppercase tracking-[0.3em]">Art & Faith Essay</p>
+                                    <p className="text-neutral-400 text-xs uppercase tracking-[0.3em]">Art & Faith Essay ({columns.length})</p>
                                 </header>
 
-                                <div className="flex flex-wrap gap-4 justify-center border-b border-neutral-100 pb-8 text-xs tracking-widest uppercase">
-                                    {columns.map((col, idx) => (
-                                        <button 
-                                            key={col.id}
-                                            onClick={() => setActiveColumnIdx(idx)}
-                                            className={`px-6 py-2 transition-all ${activeColumnIdx === idx ? 'bg-black text-white' : 'text-neutral-400 border border-neutral-200 hover:border-black'}`}
-                                        >
-                                            {col.title}
-                                        </button>
-                                    ))}
+                                {/* 연도별 필터 */}
+                                <div className="flex flex-wrap gap-2 justify-center text-xs tracking-widest uppercase">
+                                    {columnYears.map(yr => {
+                                        const count = yr === 'All' ? columns.length : columns.filter(c => (c.date || '').startsWith(yr)).length;
+                                        const isActive = columnYearFilter === yr;
+                                        return (
+                                            <button
+                                                key={yr}
+                                                onClick={() => setColumnYearFilter(yr)}
+                                                className={`px-4 py-1.5 transition-all ${isActive ? 'bg-black text-white' : 'text-neutral-400 border border-neutral-200 hover:border-black hover:text-black'}`}
+                                            >
+                                                {yr === 'All' ? `전체 (${count})` : `${yr} (${count})`}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
 
-                                <article className="prose prose-neutral max-w-none">
-                                    <div className="text-center mb-12">
-                                        <span className="text-[10px] text-neutral-400 tracking-[0.2em] uppercase">{columns[activeColumnIdx].category} | {columns[activeColumnIdx].date}</span>
-                                        <h3 className="text-3xl font-light mt-4 mb-8">{columns[activeColumnIdx].title}</h3>
+                                {/* 칼럼 목록 선택기 */}
+                                <div className="border-y border-neutral-100 py-6">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
+                                        {filteredColumns.map(col => {
+                                            const realIdx = columns.findIndex(c => c.id === col.id);
+                                            const isSelected = activeColumn && activeColumn.id === col.id;
+                                            return (
+                                                <button
+                                                    key={col.id}
+                                                    onClick={() => {
+                                                        setActiveColumnIdx(realIdx);
+                                                        const el = document.getElementById('column-article-top');
+                                                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                                    }}
+                                                    className={`text-left px-4 py-3 border transition-all flex items-baseline gap-3 ${isSelected ? 'bg-black text-white border-black' : 'bg-white text-neutral-600 border-neutral-100 hover:border-neutral-400'}`}
+                                                >
+                                                    <span className={`text-[11px] font-mono shrink-0 ${isSelected ? 'text-neutral-300' : 'text-neutral-400'}`}>{col.date}</span>
+                                                    <span className="text-xs font-light leading-snug line-clamp-1">{col.title}</span>
+                                                </button>
+                                            );
+                                        })}
                                     </div>
-                                    <div className="text-neutral-700 leading-loose font-light whitespace-pre-wrap text-lg bg-neutral-50 p-10 rounded-sm">
-                                        {columns[activeColumnIdx].content}
-                                    </div>
-                                </article>
+                                </div>
 
-                                <div className="pt-20 space-y-10">
-                                    <div className="flex items-center gap-4">
-                                        <div className="h-[1px] flex-1 bg-neutral-100"></div>
-                                        <h4 className="text-[11px] uppercase tracking-[0.3em] text-neutral-400 font-bold">Related Works</h4>
-                                        <div className="h-[1px] flex-1 bg-neutral-100"></div>
-                                    </div>
-                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-                                        {artworks
-                                            .filter(work => columns[activeColumnIdx].relatedWorkIds.includes(work.id))
-                                            .map(work => (
-                                                <div key={work.id} className="group cursor-pointer space-y-4" onClick={() => setSelectedWork(work)}>
-                                                    <div className="aspect-[3/4] overflow-hidden bg-neutral-50 border border-neutral-100">
-                                                        <img src={work.imageUrl} alt={work.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                                                    </div>
-                                                    <h5 className="text-sm font-light tracking-tight text-center group-hover:text-neutral-500">{work.title}</h5>
+                                {activeColumn ? (
+                                    <>
+                                        <article id="column-article-top" className="prose prose-neutral max-w-none scroll-mt-24">
+                                            <div className="text-center mb-12">
+                                                <span className="text-[10px] text-neutral-400 tracking-[0.2em] uppercase">{activeColumn.category} | {activeColumn.date}</span>
+                                                <h3 className="text-2xl sm:text-3xl font-light mt-4 mb-8 leading-snug">{activeColumn.title}</h3>
+                                            </div>
+                                            <div className="text-neutral-700 leading-loose font-light whitespace-pre-wrap text-base sm:text-lg bg-neutral-50 p-6 sm:p-10 rounded-sm">
+                                                {activeColumn.content}
+                                            </div>
+                                        </article>
+
+                                        {/* 이전 / 다음 칼럼 이동 */}
+                                        <div className="flex items-center justify-between gap-4 pt-6 border-t border-neutral-100 text-xs">
+                                            <button
+                                                disabled={activeColumnIdx <= 0}
+                                                onClick={() => {
+                                                    if (activeColumnIdx > 0) {
+                                                        setActiveColumnIdx(activeColumnIdx - 1);
+                                                        const el = document.getElementById('column-article-top');
+                                                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                                    }
+                                                }}
+                                                className={`px-4 py-2.5 border transition-all ${activeColumnIdx <= 0 ? 'text-neutral-300 border-neutral-100 cursor-not-allowed' : 'text-neutral-600 border-neutral-200 hover:border-black hover:text-black'}`}
+                                            >
+                                                ← 최신 글
+                                            </button>
+                                            <span className="text-[11px] text-neutral-400 tracking-widest">{activeColumnIdx + 1} / {columns.length}</span>
+                                            <button
+                                                disabled={activeColumnIdx >= columns.length - 1}
+                                                onClick={() => {
+                                                    if (activeColumnIdx < columns.length - 1) {
+                                                        setActiveColumnIdx(activeColumnIdx + 1);
+                                                        const el = document.getElementById('column-article-top');
+                                                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                                    }
+                                                }}
+                                                className={`px-4 py-2.5 border transition-all ${activeColumnIdx >= columns.length - 1 ? 'text-neutral-300 border-neutral-100 cursor-not-allowed' : 'text-neutral-600 border-neutral-200 hover:border-black hover:text-black'}`}
+                                            >
+                                                이전 글 →
+                                            </button>
+                                        </div>
+
+                                        {activeColumn.relatedWorkIds && activeColumn.relatedWorkIds.length > 0 && artworks.some(w => activeColumn.relatedWorkIds.includes(w.id)) && (
+                                            <div className="pt-12 space-y-10">
+                                                <div className="flex items-center gap-4">
+                                                    <div className="h-[1px] flex-1 bg-neutral-100"></div>
+                                                    <h4 className="text-[11px] uppercase tracking-[0.3em] text-neutral-400 font-bold">Related Works</h4>
+                                                    <div className="h-[1px] flex-1 bg-neutral-100"></div>
                                                 </div>
-                                            ))}
+                                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                                                    {artworks
+                                                        .filter(work => activeColumn.relatedWorkIds.includes(work.id))
+                                                        .map(work => (
+                                                            <div key={work.id} className="group cursor-pointer space-y-4" onClick={() => setSelectedWork(work)}>
+                                                                <div className="aspect-[3/4] overflow-hidden bg-neutral-50 border border-neutral-100">
+                                                                    <img src={work.imageUrl} alt={work.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                                                </div>
+                                                                <h5 className="text-sm font-light tracking-tight text-center group-hover:text-neutral-500">{work.title}</h5>
+                                                            </div>
+                                                        ))}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </>
+                                ) : (
+                                    <div className="text-center py-20 text-neutral-400 text-sm">
+                                        칼럼 데이터를 불러올 수 없습니다. (columns.js 파일이 같은 폴더에 있는지 확인해 주세요.)
                                     </div>
-                                </div>
+                                )}
                             </div>
                         )}
 
