@@ -1,6 +1,7 @@
 import { siteConfig } from '../data/site.js';
 import { artworks } from '../data/artworks.js';
 import { columns } from '../data/columns.js';
+import { isUntitledArtwork } from '../utils/seo';
 
 export async function GET() {
   const baseUrl = siteConfig.siteUrl.replace(/\/$/, '');
@@ -24,7 +25,9 @@ export async function GET() {
     lastmod: col.date ? `${col.date.replace('.', '-')}-01` : today,
   }));
 
-  const artworkRoutes = artworks.map((work) => ({
+  const artworkRoutes = artworks
+    .filter((work) => !isUntitledArtwork(work))
+    .map((work) => ({
     path: `/works/${work.id}/`,
     priority: '0.7',
     changefreq: 'monthly',

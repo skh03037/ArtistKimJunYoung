@@ -4,6 +4,7 @@ import { columns, getColumnImage } from '../../data/columns.js';
 import { artworks } from '../../data/artworks.js';
 import { siteConfig } from '../../data/site.js';
 import { artistInfo } from '../../data/artist.js';
+import { buildMetaDescription } from '../../utils/seo';
 
 export function getStaticPaths() {
   return columns.map((col, index) => ({
@@ -30,9 +31,10 @@ const columnYears = [
   ),
 ];
 
-const plainExcerpt = (col.content || '').replace(/\s+/g, ' ').trim().slice(0, 150);
+const prefix = `${col.category} (${col.date}) - `;
+const plainExcerpt = buildMetaDescription(col.content || '', Math.max(90, 155 - prefix.length));
 const pageTitle = `${col.title} | 김준영 - 은혜의 단비`;
-const pageDescription = `${col.category} (${col.date}) - ${plainExcerpt}`;
+const pageDescription = `${prefix}${plainExcerpt}`;
 
 const isoDate = col.date ? `${col.date.replace('.', '-')}-01` : undefined;
 const jsonLd = {

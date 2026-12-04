@@ -10,6 +10,7 @@ export interface Props {
   ogImage?: string;
   ogType?: 'website' | 'article';
   activeNav?: string;
+  noindex?: boolean;
   jsonLd?: Record<string, any> | Record<string, any>[];
 }
 
@@ -20,6 +21,7 @@ const {
   ogImage = siteConfig.defaultOgImage,
   ogType = 'website',
   activeNav = 'gallery',
+  noindex = false,
   jsonLd,
 } = Astro.props;
 
@@ -76,8 +78,9 @@ const structuredData = jsonLd
   <meta name="description" content={description} />
   <meta name="keywords" content={keywords} />
   <meta name="author" content={siteConfig.author} />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" type="application/rss+xml" title={`${siteConfig.siteName} RSS`} href={`${siteConfig.siteUrl}/rss.xml`} />
 
   {siteConfig.googleSiteVerification && (
     <meta name="google-site-verification" content={siteConfig.googleSiteVerification} />

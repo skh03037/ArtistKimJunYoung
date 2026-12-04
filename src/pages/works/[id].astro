@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { artworks } from '../../data/artworks.js';
 import { siteConfig } from '../../data/site.js';
 import { artistInfo } from '../../data/artist.js';
+import { isUntitledArtwork, buildMetaDescription } from '../../utils/seo';
 
 export function getStaticPaths() {
   return artworks.map((work, index) => ({
@@ -16,9 +17,10 @@ export function getStaticPaths() {
 }
 
 const { work, prevWork, nextWork } = Astro.props;
+const isUntitled = isUntitledArtwork(work);
 
 const plainDesc = work.description
-  ? work.description.replace(/\s+/g, ' ').trim().slice(0, 150)
+  ? buildMetaDescription(work.description, 150)
   : `서양화가 김준영의 작품 〈${work.title}〉${work.info ? ` (${work.info})` : ''}입니다.`;
 
 const pageTitle = `${work.title} | 김준영 - 은혜의 단비`;
@@ -45,6 +47,7 @@ const jsonLd = {
   description={plainDesc}
   ogImage={work.imageUrl}
   activeNav="gallery"
+  noindex={isUntitled}
   jsonLd={jsonLd}
 >
   <div class="animate-fade-in space-y-12">
@@ -63,6 +66,8 @@ const jsonLd = {
         <img
           src={work.imageUrl}
           alt={`화가 김준영 - ${work.title}`}
+          decoding="async"
+          fetchpriority="high"
           class="w-full h-auto object-contain max-h-[85vh]"
         />
       </div>
