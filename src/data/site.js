@@ -1,8 +1,8 @@
 // 사이트 전역 설정 및 SEO / 검색엔진 인증 코드
 export const siteConfig = {
   siteUrl: 'https://kimjunyoung.kro.kr',
-  siteName: '화가 김준영 - 은혜의 단비',
-  defaultTitle: '서양화가 김준영 | 은혜의 단비 공식 홈페이지',
+  siteName: '김준영 - 은혜의 단비',
+  defaultTitle: '김준영 - 은혜의 단비',
   defaultDescription:
     '서양화가 김준영(KIM JUN YOUNG)의 공식 웹사이트입니다. 은혜의 단비 연작 작품 갤러리, 큐티진·로뎀갤러리 미술 칼럼, 미술 평론, 전시 소식과 에제르화실 안내를 확인하세요.',
   defaultKeywords:
