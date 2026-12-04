@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../data/site.js';
+
+const pageTitle = '[김준영. 떨림의 미학] 금보성 평론 | 화가 김준영 평론';
+const pageDescription =
+  '금보성 평론가의 김준영 작가 평론 〈김준영. 떨림의 미학 - 풍경 위에 내리는 은혜의 결〉 전문입니다.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '[김준영. 떨림의 미학] 금보성 평론 - 풍경 위에 내리는 은혜의 결',
+  description: pageDescription,
+  author: { '@type': 'Person', name: '금보성' },
+  about: { '@type': 'Person', name: '김준영' },
+  mainEntityOfPage: `${siteConfig.siteUrl}/review/`,
+  inLanguage: 'ko-KR',
+};
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogType="article"
+  activeNav="review"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto animate-fade-in">
+    <header class="text-center mb-16 space-y-4">
+      <h1 class="text-5xl font-extralight tracking-tight">Review</h1>
+      <p class="text-neutral-400 text-xs uppercase tracking-[0.3em]">화가 김준영 미술 평론 · Critical Essays</p>
+    </header>
+
+    <nav class="flex flex-wrap border-b border-neutral-100 mb-12" aria-label="평론 목록">
+      <a
+        href="/review/"
+        aria-current="page"
+        class="flex-1 min-w-[120px] py-4 text-center text-xs tracking-widest uppercase transition-all text-black font-bold border-b-2 border-black"
+      >
+        01. 금보성 평론
+      </a>
+      <a
+        href="/review/lee-jaeeon/"
+        class="flex-1 min-w-[120px] py-4 text-center text-xs tracking-widest uppercase transition-all text-neutral-400 hover:text-neutral-800"
+      >
+        02. 이재언 평론
+      </a>
+      <a
+        href="/review/artist-newspaper/"
+        class="flex-1 min-w-[120px] py-4 text-center text-xs tracking-widest uppercase transition-all text-neutral-400 hover:text-neutral-800"
+      >
+        03. 예술가신문 평론
+      </a>
+    </nav>
+
+    <article class="prose prose-neutral max-w-none pb-20 space-y-8 text-neutral-800 font-light">
+      <div class="text-center mb-16">
+        <h2 class="text-2xl font-light mb-4">[김준영.떨림의 미학] 금보성 평론</h2>
+        <p class="text-neutral-500 font-normal">- 풍경 위에 내리는 은혜의 결 -</p>
+      </div>
+      <p>오늘날 풍경화는 더 이상 자연을 재현하는 장르가 아니다. 사진과 영상, 드론과 위성 이미지가 자연을 압도적으로 포획하는 시대에, 회화가 다시 풍경을 그린다는 것은 단순한 회귀가 아니라 존재에 대한 태도의 선언에 가깝다. 김준영의 회화는 바로 그 지점에서 시작한다. 그의 작품은 자연을 보여주기보다, 자연 앞에 선 인간의 내적 상태를 드러낸다. 그리고 그 내적 상태를 지배하는 핵심 감각은 하나다. 떨림—보이는 세계가 신 앞에서, 혹은 침묵 앞에서 미세하게 흔들리는 감각.</p>
+      <p>김준영의 풍경을 처음 마주하면 고요하다. 분홍빛으로 물든 하늘, 물가에 선 풀과 나무, 저녁 무렵의 도시와 호수, 숲의 깊은 그늘, 정적인 수면. 그러나 이 고요는 정지된 침묵이 아니다. 작품을 가까이에서 들여다보는 순간, 화면 전체를 가득 채운 미세한 수직의 선들이 시선을 붙잡는다. 그 선들은 표면 위의 질감이면서 동시에, 작가가 세계를 견디는 방식이며, 신앙이 작동하는 방식—즉 은혜가 스며드는 시간의 리듬이다.</p>
+      <h3 class="text-lg font-normal pt-4">1) ‘풍경의 떨림’이라는 문자적 의미: 바람(風)과 장면(景)의 흔들리는 존재론</h3>
+      <p>‘풍경(風景)’은 본래 바람과 장면이 결합된 말이다. 풍경은 원래부터 고정된 배경이 아니라, 바람에 의해 끊임없이 달라지는 상태의 장(場)이다. 김준영은 이 문자적 의미를 회화적으로 복원한다. 그의 풍경은 “멈춰 있는 자연”이 아니라 “항상 미세하게 진동하는 세계”다.</p>
+      <p>여기서 떨림은 단순한 흔들림이 아니다. 붕괴가 아니라 살아 있음의 증거다. 떨림은 어떤 존재가 완전히 굳어지지 않았다는 뜻이며, 외부와의 접촉 앞에서 여전히 감응하고 있다는 뜻이다. 김준영의 풍경에서 하늘은 평온하지만 평면적이지 않고, 나무는 서 있으되 미세하게 흔들리며, 물은 고요하나 끊임없이 작은 파장을 만든다. 이 모든 것은 “자연의 모습”을 넘어, 자연 앞에서 인간이 경험하는 내면의 진동을 암시한다.</p>
+      <h3 class="text-lg font-normal pt-4">2) ‘현대 풍경’의 외피를 입은 신앙고백</h3>
+      <p>김준영의 작업은 전통적 사실주의 풍경과 분명히 거리를 둔다. 그는 자연을 ‘보이는 대로’ 재현하지 않는다. 오히려 자연을 통해 감각·시간·침묵·기도를 드러낸다. 미술사적으로 그의 위치는 하나로 고정되기보다 여러 흐름이 겹친 교차점에 놓인다.<br />현대 풍경 회화(Contemporary Landscape Painting)는 자연을 대상화하기보다 ‘관계’와 ‘상태’로 다루는 풍경이다. 서정적 리얼리즘(Lyrical Realism)은 현실의 장면을 지키되 감정의 기압(氣壓)으로 변형시키는 회화이다. 명상적·영적 회화(Meditative/Spiritual Painting)는 설명보다 체험을, 메시지보다 침묵의 지속을 우선시한다.</p>
+      <p>동시에 동양 산수화의 기운생동(氣韻生動)과 여백 사유가 연상된다. 형상을 고정하기보다 ‘기운의 흐름’과 ‘머무는 공기’를 포착하려는 태도다. 그러나 김준영은 전통을 답습하지 않는다. 그는 동양의 사유를 현대 회화의 표면 위로 끌어오며, 그 표면을 통해 “감응하는 세계”를 만든다.</p>
+      <h3 class="text-lg font-normal pt-4">3) 작품의 ‘미세한 선’—은혜의 단비, 기도의 결</h3>
+      <p>김준영 회화의 진짜 중심은 멀리서보다 가까이에서 열린다. 화면을 확대하면, 표면 전체에 걸쳐 반복되는 수많은 가는 선들이 보인다. 이 선들은 대체로 수직 방향으로 내려오며, 다음과 같은 이중 의미를 발생시킨다.<br />1. 자연현상으로서의 선: 빗방울, 안개, 습도, 빛의 떨림, 공기의 결<br />2. 신앙적 은유로서의 선: 위에서 아래로 스며드는 은혜, 말보다 먼저 오는 위로, 침묵 속의 응답</p>
+      <p>중요한 것은 이 선들이 ‘효과’를 위해 존재하지 않는다는 점이다. 이 반복적 붓질은 작가의 태도, 즉 수행성을 드러낸다. 한 줄 한 줄은 크고 극적인 제스처가 아니라, 오히려 미미하고 조용하다. 그러나 바로 그 미미함이 누적될 때, 화면은 깊이를 얻는다. 김준영이 그리는 것은 풍경이 아니라 은혜가 쌓이는 방식이다.</p>
+      <p>신앙에서 은혜는 종종 폭우처럼 ‘한 번에’ 쏟아지는 사건으로 이해되지만, 실제의 은혜는 대개 단비처럼 도착한다. 소리 없이, 어느 순간 “이미 젖어 있었다”는 방식으로. 김준영의 미세한 선들은 그 단비의 시간, 즉 인지의 문턱 아래에서 진행되는 구원을 시각화한다.</p>
+      <h3 class="text-lg font-normal pt-4">4) 신앙적 떨림</h3>
+      <p>김준영 작품에서 종교적 상징은 거의 등장하지 않는다. 십자가도, 서사도, 명시적 교훈도 없다. 그럼에도 그의 풍경은 분명 신앙적이다. 이는 그가 신앙을 “보여줘야 할 이미지”가 아니라 “세계를 바라보는 시선의 구조”로 이해하기 때문이다.</p>
+      <p>신앙적 떨림은 공포가 아니다. 그것은 경외(敬畏)다. 인간이 자기보다 큰 것—자연, 시간, 신, 혹은 침묵—앞에서 느끼는 존재의 미세한 흔들림이다. 김준영의 풍경은 바로 그 흔들림을 과장하지 않고, 오히려 최소화하여 드러낸다. 그래서 이 회화는 설교하지 않는다. 우리가 신앙을 잃는 순간은 대개 ‘거대한 배반’이 아니라, 작은 떨림을 무시하는 순간이다. 김준영의 회화는 그 작은 떨림을 끝까지 지켜보게 만든다.</p>
+      <h3 class="text-lg font-normal pt-4">5) 떨림은 ‘느림의 윤리’이자 ‘감각의 회복’이다</h3>
+      <p>김준영의 작품은 빠르게 소비되지 않는다. 스마트폰 화면에서 스크롤로 넘기기에는 너무 많은 시간이 필요하다. 그의 회화는 관객에게 머무르라고 강요하지 않는다. 다만 머무르지 않으면 보이지 않게 만든다. 가까이 가야 선이 보이고, 시간이 있어야 결이 읽히고, 침묵해야 떨림이 들린다.</p>
+      <p>이 지점에서 김준영의 회화는 현대미학적으로 중요한 의미를 갖는다. 떨림은 불확실성을 제거하려는 태도가 아니라, 불확실한 상태를 견디는 윤리다. 우리는 명확함과 속도를 강요받는 시대에 살지만, 신앙과 예술은 본질적으로 즉각적 결론을 거부한다. 신앙은 모든 답을 주지 않는다. 예술도 모든 메시지를 주지 않는다. 대신 둘은 질문을 견디게 한다.</p>
+      <p>김준영의 풍경은 그 질문을 “자연의 모습”이 아니라 “표면의 떨림”으로 남긴다. 떨리는 풍경은 무너지는 풍경이 아니다. 살아 있는 풍경이다. 그리고 그 살아 있음은 오늘날 우리가 가장 잃어가는 감각이기도 하다.</p>
+      <h3 class="text-lg font-normal pt-4">6) 풍경이 떨릴 때, 믿음은 더 진실해진다</h3>
+      <p>김준영의 회화는 자연을 그린 그림이 아니다. 그것은 은혜가 머문 자리, 시간이 내려앉은 흔적, 그리고 신앙이 침묵으로 번역된 풍경이다. 확대해 볼수록 드러나는 수많은 작은 선들의 큰 의미는 언제나 작고 반복되는 순간 속에서 조용히 완성된다고</p>
+      <p class="font-normal italic">풍경은 떨릴 때 가장 살아 있고,<br />신앙은 떨릴 때 가장 진실하다.</p>
+      <p>김준영의 풍경은 그렇게, 오늘도 말없이 우리를 기다리고 있다.</p>
+    </article>
+  </div>
+</BaseLayout>

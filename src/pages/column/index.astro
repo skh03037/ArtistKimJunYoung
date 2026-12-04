@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { columns, getColumnImage } from '../../data/columns.js';
+import { artworks } from '../../data/artworks.js';
+import { siteConfig } from '../../data/site.js';
+import { artistInfo } from '../../data/artist.js';
+
+const latestColumn = columns[0];
+const activeColumnImage = getColumnImage(latestColumn);
+const relatedWorks = latestColumn?.relatedWorkIds
+  ? artworks.filter((w) => latestColumn.relatedWorkIds.includes(w.id))
+  : [];
+
+const columnYears = [
+  'All',
+  ...Array.from(new Set(columns.map((c) => (c.date || '').slice(0, 4)).filter(Boolean))).sort((a, b) =>
+    b.localeCompare(a)
+  ),
+];
+
+const pageTitle = '미술 칼럼 (Column) | 화가 김준영 - 은혜의 단비';
+const pageDescription = `서양화가 김준영의 미술·신앙 칼럼(총 ${columns.length}편). 로뎀갤러리 산책 및 큐티진 연재 미술 칼럼을 읽어보세요.`;
+
+const jsonLd = latestColumn
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: pageTitle,
+      description: pageDescription,
+      url: `${siteConfig.siteUrl}/column/`,
+      author: {
+        '@type': 'Person',
+        name: artistInfo.name,
+      },
+    }
+  : undefined;
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={activeColumnImage || siteConfig.defaultOgImage}
+  activeNav="column"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto animate-fade-in space-y-14">
+    <header class="text-center mb-12 space-y-4">
+      <h1 class="text-5xl font-extralight tracking-tight">Column</h1>
+      <p class="text-neutral-400 text-xs uppercase tracking-[0.3em]">
+        화가 김준영 미술 칼럼 · Art &amp; Faith Essay ({columns.length})
+      </p>
+    </header>
+
+    <!-- 연도별 필터 -->
+    <div id="col-year-filters" class="flex flex-wrap gap-2 justify-center text-xs tracking-widest uppercase">
+      {columnYears.map((yr) => {
+        const count =
+          yr === 'All'
+            ? columns.length
+            : columns.filter((c) => (c.date || '').startsWith(yr)).length;
+        return (
+          <button
+            type="button"
+            data-year={yr}
+            class={`col-year-btn px-4 py-1.5 transition-all ${
+              yr === 'All'
+                ? 'bg-black text-white'
+                : 'text-neutral-400 border border-neutral-200 hover:border-black hover:text-black'
+            }`}
+          >
+            {yr === 'All' ? `전체 (${count})` : `${yr} (${count})`}
+          </button>
+        );
+      })}
+    </div>
+
+    <!-- 칼럼 목록 (개별 URL 링크) -->
+    <div class="border-y border-neutral-100 py-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1">
+        {columns.map((col, idx) => (
+          <a
+            href={`/column/${col.id}/`}
+            data-year={(col.date || '').slice(0, 4)}
+            class={`col-item text-left px-4 py-3 border transition-all flex items-baseline gap-3 ${
+              idx === 0
+                ? 'bg-black text-white border-black'
+                : 'bg-white text-neutral-600 border-neutral-100 hover:border-neutral-400'
+            }`}
+          >
+            <span class={`text-[11px] font-mono shrink-0 ${idx === 0 ? 'text-neutral-300' : 'text-neutral-400'}`}>
+              {col.date}
+            </span>
+            <span class="text-xs font-light leading-snug line-clamp-1">{col.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- 최신 칼럼 본문 미리보기 -->
+    {latestColumn && (
+      <>
+        <article class="prose prose-neutral max-w-none">
+          <div class="text-center mb-12">
+            <span class="text-[10px] text-neutral-400 tracking-[0.2em] uppercase">
+              {latestColumn.category} | {latestColumn.date}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-light mt-4 mb-8 leading-snug">{latestColumn.title}</h2>
+          </div>
+          <div class="text-neutral-700 leading-loose font-light whitespace-pre-wrap text-base sm:text-lg bg-neutral-50 p-6 sm:p-10 rounded-sm">
+            {latestColumn.content}
+          </div>
+
+          {activeColumnImage && (
+            <div class="mt-12 space-y-4">
+              <div class="flex items-center gap-4">
+                <div class="h-[1px] flex-1 bg-neutral-100"></div>
+                <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-400">Original Column</span>
+                <div class="h-[1px] flex-1 bg-neutral-100"></div>
+              </div>
+              <a
+                href={activeColumnImage}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block bg-neutral-50 p-3 sm:p-4 border border-neutral-100 group"
+              >
+                <img
+                  src={activeColumnImage}
+                  alt={`${latestColumn.title} 원본`}
+                  loading="lazy"
+                  class="w-full h-auto block transition-opacity duration-300 group-hover:opacity-95"
+                />
+              </a>
+              <p class="text-center text-[11px] text-neutral-400">
+                이미지를 클릭하면 새 창에서 원본 크기로 볼 수 있습니다.
+              </p>
+            </div>
+          )}
+        </article>
+
+        <div class="flex items-center justify-between gap-4 pt-6 border-t border-neutral-100 text-xs">
+          <span class="px-4 py-2.5 border border-neutral-100 text-neutral-300">← 최신 글</span>
+          <span class="text-[11px] text-neutral-400 tracking-widest">1 / {columns.length}</span>
+          {columns[1] && (
+            <a
+              href={`/column/${columns[1].id}/`}
+              class="px-4 py-2.5 border border-neutral-200 text-neutral-600 hover:border-black hover:text-black transition-all"
+            >
+              이전 글 →
+            </a>
+          )}
+        </div>
+
+        {relatedWorks.length > 0 && (
+          <div class="pt-12 space-y-10">
+            <div class="flex items-center gap-4">
+              <div class="h-[1px] flex-1 bg-neutral-100"></div>
+              <h3 class="text-[11px] uppercase tracking-[0.3em] text-neutral-400 font-bold">Related Works</h3>
+              <div class="h-[1px] flex-1 bg-neutral-100"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+              {relatedWorks.map((work) => (
+                <a href={`/works/${work.id}/`} class="group block space-y-4">
+                  <div class="aspect-[3/4] overflow-hidden bg-neutral-50 border border-neutral-100">
+                    <img
+                      src={work.thumbUrl}
+                      alt={work.title}
+                      loading="lazy"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <p class="text-sm font-light tracking-tight text-center group-hover:text-neutral-500">{work.title}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </>
+    )}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const btns = document.querySelectorAll('.col-year-btn');
+      const items = document.querySelectorAll('.col-item');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const yr = btn.getAttribute('data-year') || 'All';
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.className = `col-year-btn px-4 py-1.5 transition-all ${
+              active
+                ? 'bg-black text-white'
+                : 'text-neutral-400 border border-neutral-200 hover:border-black hover:text-black'
+            }`;
+          });
+          items.forEach((el) => {
+            const itemYr = el.getAttribute('data-year') || '';
+            el.style.display = yr === 'All' || itemYr === yr ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

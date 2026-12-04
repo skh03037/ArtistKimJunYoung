@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { columns, getColumnImage } from '../../data/columns.js';
+import { artworks } from '../../data/artworks.js';
+import { siteConfig } from '../../data/site.js';
+import { artistInfo } from '../../data/artist.js';
+
+export function getStaticPaths() {
+  return columns.map((col, index) => ({
+    params: { id: String(col.id) },
+    props: {
+      col,
+      index,
+      prevCol: index > 0 ? columns[index - 1] : null,
+      nextCol: index < columns.length - 1 ? columns[index + 1] : null,
+    },
+  }));
+}
+
+const { col, index, prevCol, nextCol } = Astro.props;
+const activeColumnImage = getColumnImage(col);
+const relatedWorks = col.relatedWorkIds
+  ? artworks.filter((w) => col.relatedWorkIds.includes(w.id))
+  : [];
+
+const columnYears = [
+  'All',
+  ...Array.from(new Set(columns.map((c) => (c.date || '').slice(0, 4)).filter(Boolean))).sort((a, b) =>
+    b.localeCompare(a)
+  ),
+];
+
+const plainExcerpt = (col.content || '').replace(/\s+/g, ' ').trim().slice(0, 150);
+const pageTitle = `${col.title} | 화가 김준영 미술 칼럼`;
+const pageDescription = `${col.category} (${col.date}) - ${plainExcerpt}`;
+
+const isoDate = col.date ? `${col.date.replace('.', '-')}-01` : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: col.title,
+  description: pageDescription,
+  datePublished: isoDate,
+  image: activeColumnImage
+    ? `${siteConfig.siteUrl}${activeColumnImage}`
+    : siteConfig.defaultOgImage,
+  mainEntityOfPage: `${siteConfig.siteUrl}/column/${col.id}/`,
+  inLanguage: 'ko-KR',
+  author: {
+    '@type': 'Person',
+    name: artistInfo.name,
+    alternateName: artistInfo.engName,
+    url: `${siteConfig.siteUrl}/about/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.siteName,
+    url: `${siteConfig.siteUrl}/`,
+  },
+};
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={activeColumnImage || siteConfig.defaultOgImage}
+  ogType="article"
+  activeNav="column"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto animate-fade-in space-y-14">
+    <header class="text-center mb-12 space-y-4">
+      <a href="/column/" class="inline-block text-5xl font-extralight tracking-tight hover:text-neutral-600 transition-colors">
+        Column
+      </a>
+      <p class="text-neutral-400 text-xs uppercase tracking-[0.3em]">
+        Art &amp; Faith Essay ({columns.length})
+      </p>
+    </header>
+
+    <!-- 연도별 필터 -->
+    <div id="col-year-filters" class="flex flex-wrap gap-2 justify-center text-xs tracking-widest uppercase">
+      {columnYears.map((yr) => {
+        const count =
+          yr === 'All'
+            ? columns.length
+            : columns.filter((c) => (c.date || '').startsWith(yr)).length;
+        return (
+          <button
+            type="button"
+            data-year={yr}
+            class={`col-year-btn px-4 py-1.5 transition-all ${
+              yr === 'All'
+                ? 'bg-black text-white'
+                : 'text-neutral-400 border border-neutral-200 hover:border-black hover:text-black'
+            }`}
+          >
+            {yr === 'All' ? `전체 (${count})` : `${yr} (${count})`}
+          </button>
+        );
+      })}
+    </div>
+
+    <!-- 칼럼 목록 -->
+    <div class="border-y border-neutral-100 py-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
+        {columns.map((item) => {
+          const isSelected = item.id === col.id;
+          return (
+            <a
+              href={`/column/${item.id}/`}
+              data-year={(item.date || '').slice(0, 4)}
+              aria-current={isSelected ? 'page' : undefined}
+              class={`col-item text-left px-4 py-3 border transition-all flex items-baseline gap-3 ${
+                isSelected
+                  ? 'bg-black text-white border-black'
+                  : 'bg-white text-neutral-600 border-neutral-100 hover:border-neutral-400'
+              }`}
+            >
+              <span class={`text-[11px] font-mono shrink-0 ${isSelected ? 'text-neutral-300' : 'text-neutral-400'}`}>
+                {item.date}
+              </span>
+              <span class="text-xs font-light leading-snug line-clamp-1">{item.title}</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- 칼럼 본문 -->
+    <article id="column-article-top" class="prose prose-neutral max-w-none scroll-mt-24">
+      <div class="text-center mb-12">
+        <span class="text-[10px] text-neutral-400 tracking-[0.2em] uppercase">
+          {col.category} | {col.date}
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-light mt-4 mb-8 leading-snug">{col.title}</h1>
+      </div>
+
+      <div class="text-neutral-700 leading-loose font-light whitespace-pre-wrap text-base sm:text-lg bg-neutral-50 p-6 sm:p-10 rounded-sm">
+        {col.content}
+      </div>
+
+      {activeColumnImage && (
+        <div class="mt-12 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="h-[1px] flex-1 bg-neutral-100"></div>
+            <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-400">Original Column</span>
+            <div class="h-[1px] flex-1 bg-neutral-100"></div>
+          </div>
+          <div
+            id="column-image-trigger"
+            class="bg-neutral-50 p-3 sm:p-4 border border-neutral-100 cursor-zoom-in group"
+          >
+            <img
+              src={activeColumnImage}
+              alt={`${col.title} 원본`}
+              loading="lazy"
+              class="w-full h-auto block transition-opacity duration-300 group-hover:opacity-95"
+            />
+          </div>
+          <p class="text-center text-[11px] text-neutral-400">
+            이미지를 클릭하면 원본 크기로 확대해 볼 수 있습니다.
+          </p>
+        </div>
+      )}
+    </article>
+
+    <!-- 이전 / 다음 칼럼 이동 -->
+    <nav class="flex items-center justify-between gap-4 pt-6 border-t border-neutral-100 text-xs" aria-label="이전 및 다음 칼럼">
+      {prevCol ? (
+        <a
+          href={`/column/${prevCol.id}/`}
+          class="px-4 py-2.5 border border-neutral-200 text-neutral-600 hover:border-black hover:text-black transition-all"
+        >
+          ← 최신 글
+        </a>
+      ) : (
+        <span class="px-4 py-2.5 border border-neutral-100 text-neutral-300">← 최신 글</span>
+      )}
+      <span class="text-[11px] text-neutral-400 tracking-widest">{index + 1} / {columns.length}</span>
+      {nextCol ? (
+        <a
+          href={`/column/${nextCol.id}/`}
+          class="px-4 py-2.5 border border-neutral-200 text-neutral-600 hover:border-black hover:text-black transition-all"
+        >
+          이전 글 →
+        </a>
+      ) : (
+        <span class="px-4 py-2.5 border border-neutral-100 text-neutral-300">이전 글 →</span>
+      )}
+    </nav>
+
+    <!-- 관련 작품 -->
+    {relatedWorks.length > 0 && (
+      <div class="pt-12 space-y-10">
+        <div class="flex items-center gap-4">
+          <div class="h-[1px] flex-1 bg-neutral-100"></div>
+          <h2 class="text-[11px] uppercase tracking-[0.3em] text-neutral-400 font-bold">Related Works</h2>
+          <div class="h-[1px] flex-1 bg-neutral-100"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+          {relatedWorks.map((work) => (
+            <a href={`/works/${work.id}/`} class="group block space-y-4">
+              <div class="aspect-[3/4] overflow-hidden bg-neutral-50 border border-neutral-100">
+                <img
+                  src={work.thumbUrl}
+                  alt={work.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <p class="text-sm font-light tracking-tight text-center group-hover:text-neutral-500">{work.title}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+
+  <!-- 원본 이미지 확대 모달 -->
+  {activeColumnImage && (
+    <div id="column-image-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 p-4 sm:p-8">
+      <button
+        id="column-image-close"
+        type="button"
+        class="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-full z-[110] transition-colors text-white"
+        aria-label="닫기"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="max-w-6xl w-full max-h-[90vh] overflow-y-auto flex flex-col items-center gap-4">
+        <img
+          src={activeColumnImage}
+          alt={`${col.title} 원본 확대`}
+          class="w-full h-auto max-h-[82vh] object-contain bg-white shadow-2xl"
+        />
+        <p class="text-xs text-neutral-300 tracking-wide">
+          {col.date} · {col.title}
+        </p>
+      </div>
+    </div>
+  )}
+
+  <script is:inline>
+    (() => {
+      const btns = document.querySelectorAll('.col-year-btn');
+      const items = document.querySelectorAll('.col-item');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const yr = btn.getAttribute('data-year') || 'All';
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.className = `col-year-btn px-4 py-1.5 transition-all ${
+              active
+                ? 'bg-black text-white'
+                : 'text-neutral-400 border border-neutral-200 hover:border-black hover:text-black'
+            }`;
+          });
+          items.forEach((el) => {
+            const itemYr = el.getAttribute('data-year') || '';
+            el.style.display = yr === 'All' || itemYr === yr ? '' : 'none';
+          });
+        });
+      });
+
+      const trigger = document.getElementById('column-image-trigger');
+      const modal = document.getElementById('column-image-modal');
+      const closeBtn = document.getElementById('column-image-close');
+      if (trigger && modal && closeBtn) {
+        trigger.addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+        const closeModal = () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        };
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

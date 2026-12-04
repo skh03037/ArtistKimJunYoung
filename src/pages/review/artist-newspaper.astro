@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../data/site.js';
+
+const pageTitle = '김준영의 캔버스에는 꽃보다 먼저 비가 내린다 (예술가신문 평론) | 화가 김준영 평론';
+const pageDescription =
+  '황창배미술관 초대전 《아바드》에서 읽는 예레미야의 아몬드나무와 화가의 노동 - 예술가신문 평론 전문입니다.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '김준영의 캔버스에는 꽃보다 먼저 비가 내린다',
+  description: pageDescription,
+  datePublished: '2026-11-27',
+  author: { '@type': 'Organization', name: '예술가신문' },
+  about: { '@type': 'Person', name: '김준영' },
+  mainEntityOfPage: `${siteConfig.siteUrl}/review/artist-newspaper/`,
+  inLanguage: 'ko-KR',
+};
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogType="article"
+  activeNav="review"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto animate-fade-in">
+    <header class="text-center mb-16 space-y-4">
+      <h1 class="text-5xl font-extralight tracking-tight">Review</h1>
+      <p class="text-neutral-400 text-xs uppercase tracking-[0.3em]">화가 김준영 미술 평론 · Critical Essays</p>
+    </header>
+
+    <nav class="flex flex-wrap border-b border-neutral-100 mb-12" aria-label="평론 목록">
+      <a
+        href="/review/"
+        class="flex-1 min-w-[120px] py-4 text-center text-xs tracking-widest uppercase transition-all text-neutral-400 hover:text-neutral-800"
+      >
+        01. 금보성 평론
+      </a>
+      <a
+        href="/review/lee-jaeeon/"
+        class="flex-1 min-w-[120px] py-4 text-center text-xs tracking-widest uppercase transition-all text-neutral-400 hover:text-neutral-800"
+      >
+        02. 이재언 평론
+      </a>
+      <a
+        href="/review/artist-newspaper/"
+        aria-current="page"
+        class="flex-1 min-w-[120px] py-4 text-center text-xs tracking-widest uppercase transition-all text-black font-bold border-b-2 border-black"
+      >
+        03. 예술가신문 평론
+      </a>
+    </nav>
+
+    <article class="prose prose-neutral max-w-none pb-20 space-y-8 text-neutral-800 font-light">
+      <div class="text-center mb-12 space-y-3">
+        <h2 class="text-2xl font-light">김준영의 캔버스에는 꽃보다 먼저 비가 내린다</h2>
+        <p class="text-neutral-500 font-normal">- 황창배미술관 초대전 《아바드》에서 읽는 예레미야의 아몬드나무와 화가의 노동 -</p>
+        <p class="text-xs text-neutral-400 tracking-widest">예술가신문 | 2026.11.27</p>
+      </div>
+
+      <figure class="my-10">
+        <div class="overflow-hidden bg-neutral-50 border border-neutral-100 p-2">
+          <img
+            src="https://cdn.koreaart21.com/news/photo/202611/4458_11421_313.jpeg"
+            alt="김준영, 은혜의 단비 - 깨어 지키는 자, 아몬드나무"
+            referrerpolicy="no-referrer"
+            class="w-full h-auto object-cover"
+          />
+        </div>
+        <figcaption class="text-center text-xs text-neutral-400 font-light mt-3">
+          김준영, 〈은혜의 단비 - 깨어 지키는 자, 아몬드나무〉 (출처: 예술가신문)
+        </figcaption>
+      </figure>
+
+      <p>노을이 낮게 깔린 도로 위로 차들이 멀어진다. 차선을 따라가던 눈이 가드레일 너머에서 멎는다. 검은 가지 끝에 흰 꽃 몇 송이가 환하다. 김준영은 〈은혜의 단비 - 깨어 지키는 자, 아몬드나무〉에서 예레미야가 보았던 나뭇가지를 오늘의 퇴근길에 세웠다. 오는 12월 1일 서울 황창배미술관에서 개막하는 초대전 《아바드(Abad)》의 표지 작품이다.</p>
+      <p>이재은 황창배미술관장의 초대 글에 따르면 김준영은 45년 동안 그림을 그렸고, 2004년부터 성경 속 식물을 공부했다. 이스라엘의 광야와 들판을 걸으며 말씀으로 먼저 접한 나무와 풀을 직접 살폈다. 지난 6월 사랑아트갤러리에서 선보인 〈로뎀나무-회복의 자리〉에는 식물을 대하는 그의 태도가 담겨 있다. 열왕기상 19장에서 지친 엘리야는 로뎀나무 아래 누워 잠들고, 깨어나 떡을 먹고 물을 마신다. 김준영이 제목에 쓴 '회복'에는 한 사람이 몸을 누일 만큼의 그늘이 있다.</p>
+      <p>김준영의 캔버스에 비가 내리는 때는 꽃을 그리기 전이다. 작가는 미디엄을 두텁게 펴 바르고 나이프로 위에서 아래로 결을 긋는다. 바탕이 마르면 그 위에 나무를 그린다. 푸른 하늘과 노을의 주황빛 사이로 가느다란 세로 결이 이어진다. 작가가 '은혜의 단비'라 부르는 이 결은 이사야 55장 10~11절을 떠올리게 한다. 그 구절에서 말씀은 땅을 적셔 씨앗과 양식을 내게 하는 비와 눈에 비유된다. 관객의 눈은 꽃에서 시작해 그 뒤의 빗결에 닿는다. 화가의 손은 그 길을 거꾸로 왔다.</p>
+      <h3 class="text-lg font-normal pt-4">아몬드나무 앞에서 무엇을 보는가</h3>
+      <p>“예레미야야 네가 무엇을 보느냐.” 예언자가 살구나무 가지를 본다고 하자 하나님은 “내가 내 말을 지켜 그대로 이루려 함이라”라고 답한다(예레미야 1장 11~12절, 개역개정). 히브리어로 아몬드나무는 '샤케드(shaqed)', 깨어 지켜본다는 말은 '쇼케드(shoqed)'다. 닮은 두 소리가 예언자의 눈앞에 놓인 가지와 말씀을 이루려는 하나님의 뜻을 잇는다. 뒤이어 북쪽에서 닥칠 재앙이 예고되는 만큼 이 환상에는 경고의 무게도 실려 있다. 김준영은 여기서 '깨어 있음'을 길어 올려 오늘을 사는 이들의 몫으로 건넨다. 말씀을 지키는 이는 하나님이고, 퇴근길의 우리도 파수꾼이 되기를 바라는 이는 화가다.</p>
+      <p>칸트는 『판단력 비판』 제16절에서 꽃을 '자유미'의 예로 든다. 꽃이 무슨 일을 하는지 아는 식물학자도 그 지식을 잠시 접어 두고 꽃의 형태를 아름답다고 느낄 수 있다는 뜻이다. 김준영의 꽃 앞에서도 그런 순간은 온다. 성경을 읽은 적 없는 사람도 검은 가지가 갈라지는 자리마다 밝은 꽃잎이 맺는 리듬을 따라갈 수 있다. 그러다 '깨어 지키는 자'라는 제목을 읽으면 같은 꽃이 달리 보인다. 저녁 하늘에 드문드문 남은 흰 점들이 저마다 어둠을 살피는 듯하다.</p>
+      <p>전시 제목 '아바드'는 그 꽃을 그린 손으로 눈길을 돌린다. 이 히브리어 동사는 창세기 2장 15절에서 동산을 경작하는 일을, 출애굽기 3장 12절에서는 하나님을 섬기는 일을 가리킨다. 존 듀이는 『경험으로서의 예술』에서 재료에 손을 대는 일과 그 결과를 감각으로 받아들이는 일이 맞물리는 과정을 설명했다. 김준영이 나이프로 결을 낼 때는 손이 바탕을 바꾸고, 그 위에 가지를 그릴 때는 굳은 바탕의 요철이 붓끝에 닿는다. 듀이의 미학이 손과 재료의 관계를 밝혀 준다면, 김준영의 고백은 그 손이 누구를 향하는지 들려준다. “화실에서의 작업과 일상의 삶이 온전히 하나님께 드려지는 예배가 되기를 기도합니다.”</p>
+      <p>김준영은 이 노을 진 풍경을 '집으로, 본향으로 가는 길'이라 했다. 길 끝의 집은 화면에 보이지 않는다. 눈앞에 있는 것은 하루의 일을 마치고 돌아가는 차들과 가드레일 너머 꽃 핀 나무 한 그루다. 차들은 노을 쪽으로 작아진다. 그림 앞에 선 사람은 아직 나무 곁에 있다.</p>
+
+      <div class="mt-12 p-6 bg-neutral-50 border border-neutral-100 rounded-sm space-y-2 text-sm text-neutral-600">
+        <p class="!mb-1 font-normal text-neutral-800">전시 안내</p>
+        <p class="!mb-1">2026년 12월 1일(화) ~ 19일(토) | 황창배미술관 (서울 서대문구 연희로 89-8, 1층)</p>
+        <p class="!mb-0">개막 예배: 12월 1일 오후 3시 | 관람 오전 11시 ~ 오후 7시 (일요일 휴관)</p>
+      </div>
+
+      <div class="pt-4 text-right">
+        <a
+          href="https://www.koreaart21.com/news/articleView.html?idxno=4458"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-neutral-500 hover:text-black transition-colors border-b border-neutral-300 hover:border-black pb-1"
+        >
+          예술가신문 원문 보기
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

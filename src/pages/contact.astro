@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { artistInfo } from '../data/artist.js';
+import { siteConfig } from '../data/site.js';
+
+const pageTitle = `연락처 및 화실 안내 (Contact) | 화가 ${artistInfo.name} 에제르화실`;
+const pageDescription = `서양화가 김준영 작품 문의, 전시 연락처 및 에제르화실(${artistInfo.address}) 위치 안내입니다.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: `${siteConfig.siteUrl}/contact/`,
+  mainEntity: {
+    '@type': 'Person',
+    name: artistInfo.name,
+    email: `mailto:${artistInfo.email}`,
+    telephone: artistInfo.phone,
+    workLocation: {
+      '@type': 'Place',
+      name: '에제르화실',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: artistInfo.address,
+        addressCountry: 'KR',
+      },
+    },
+  },
+};
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="contact"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto py-10 animate-fade-in">
+    <header class="text-center space-y-4 mb-20">
+      <h1 class="text-4xl font-extralight tracking-tight">Contact</h1>
+      <p class="text-neutral-400 font-light text-sm uppercase tracking-widest">
+        작품 문의 및 에제르화실 안내 · Inquiry &amp; Location
+      </p>
+    </header>
+
+    <div class="grid lg:grid-cols-2 gap-20">
+      <div class="space-y-16">
+        <div class="grid sm:grid-cols-1 gap-12">
+          <a href={`mailto:${artistInfo.email}`} class="group block space-y-2">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-400 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email
+            </span>
+            <p class="text-xl font-light border-b border-transparent group-hover:border-black inline-block pb-1 transition-all">
+              {artistInfo.email}
+            </p>
+          </a>
+
+          <div class="group space-y-2">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-400 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Phone
+            </span>
+            <a href={`tel:${artistInfo.phone}`} class="text-xl font-light tracking-wider hover:underline">
+              {artistInfo.phone}
+            </a>
+          </div>
+
+          <div class="group space-y-3">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-400 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              Social Media
+            </span>
+            <a
+              href={artistInfo.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block p-6 border border-neutral-100 bg-neutral-50/50 rounded-sm transition-all duration-300 hover:bg-black hover:text-white group/fb"
+            >
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-xs uppercase tracking-widest opacity-60 mb-1">Official Facebook</p>
+                  <p class="text-xl font-light tracking-tight">김준영 페이스북 페이지</p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover/fb:translate-x-2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+            </a>
+          </div>
+
+          <div class="group space-y-3">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-400 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Studio
+            </span>
+            <div class="space-y-1">
+              <p class="text-xl font-light tracking-tight">에제르화실</p>
+              <p class="text-sm text-neutral-500 font-light leading-relaxed">{artistInfo.address}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative aspect-square bg-neutral-50 rounded-sm flex items-center justify-center border border-neutral-100">
+        <div class="text-center p-10">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-4 text-neutral-200"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+          <p class="text-xs text-neutral-400 mb-6">{artistInfo.address}</p>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(artistInfo.address)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block px-8 py-3 bg-black text-white text-[10px] uppercase tracking-widest hover:bg-neutral-800 transition-colors"
+          >
+            Open Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

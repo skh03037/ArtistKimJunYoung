@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { artistInfo } from '../data/artist.js';
+import { siteConfig } from '../data/site.js';
+
+const pageTitle = `작가 약력 (About) | 서양화가 ${artistInfo.name} (${artistInfo.engName})`;
+const pageDescription = `${artistInfo.education}. ${artistInfo.summary}. 서양화가 김준영의 주요 약력, 전시 경력 및 작품 소장처 안내.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: artistInfo.name,
+  alternateName: artistInfo.engName,
+  jobTitle: '서양화가 · 미술칼럼니스트',
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: '세종대학교',
+  },
+  description: `${artistInfo.education}. ${artistInfo.summary}.`,
+  image: `${siteConfig.siteUrl}/images/artistimage.jpg`,
+  url: `${siteConfig.siteUrl}/about/`,
+  sameAs: [artistInfo.facebook],
+};
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/images/artistimage.jpg"
+  activeNav="about"
+  jsonLd={jsonLd}
+>
+  <div class="animate-fade-in">
+    <div class="grid lg:grid-cols-12 gap-16 items-start">
+      <div class="lg:col-span-5 aspect-[4/5] bg-neutral-100 overflow-hidden grayscale">
+        <img
+          src="/images/artistimage.jpg"
+          alt={`서양화가 ${artistInfo.name} 프로필 사진`}
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="lg:col-span-7 space-y-12">
+        <div class="space-y-4">
+          <h1 class="text-4xl font-extralight tracking-tight flex items-baseline gap-4">
+            {artistInfo.name}
+            <span class="text-xl text-neutral-400 uppercase font-light">{artistInfo.engName}</span>
+          </h1>
+          <p class="text-lg text-neutral-500 font-light">{artistInfo.education}</p>
+        </div>
+
+        <div class="space-y-10">
+          <section class="space-y-6">
+            <h2 class="text-xs uppercase tracking-[0.3em] font-bold text-neutral-400 border-b border-neutral-100 pb-2">
+              Overview
+            </h2>
+            <div class="text-neutral-700 leading-relaxed font-light space-y-2">
+              <p class="text-base font-medium">{artistInfo.summary}</p>
+              {artistInfo.career.slice(0, 2).map((line) => (
+                <p>{line}</p>
+              ))}
+            </div>
+          </section>
+
+          <section class="space-y-6">
+            <h2 class="text-xs uppercase tracking-[0.3em] font-bold text-neutral-400 border-b border-neutral-100 pb-2">
+              Experience &amp; Memberships
+            </h2>
+            <ul class="grid gap-3 text-neutral-600 font-light text-sm">
+              {artistInfo.career.slice(2).map((item) => (
+                <li class="flex gap-4">
+                  <span class="text-neutral-300">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {artistInfo.collections && (
+            <section class="space-y-6">
+              <h2 class="text-xs uppercase tracking-[0.3em] font-bold text-neutral-400 border-b border-neutral-100 pb-2">
+                Collections (작품 소장처)
+              </h2>
+              <p class="text-neutral-600 font-light text-sm leading-relaxed">
+                {artistInfo.collections}
+              </p>
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

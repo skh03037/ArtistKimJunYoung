@@ -1,0 +1,265 @@
+---
+import { siteConfig, navItems } from '../data/site.js';
+import { artistInfo } from '../data/artist.js';
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  activeNav?: string;
+  jsonLd?: Record<string, any> | Record<string, any>[];
+}
+
+const {
+  title = siteConfig.defaultTitle,
+  description = siteConfig.defaultDescription,
+  keywords = siteConfig.defaultKeywords,
+  ogImage = siteConfig.defaultOgImage,
+  ogType = 'website',
+  activeNav = 'gallery',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const absoluteOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage.startsWith('/') ? ogImage : `/${ogImage}`, siteConfig.siteUrl).toString();
+
+const defaultJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.siteName,
+    alternateName: 'KIM JUN YOUNG Official Website',
+    url: `${siteConfig.siteUrl}/`,
+    inLanguage: 'ko-KR',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: artistInfo.name,
+    alternateName: artistInfo.engName,
+    jobTitle: '서양화가 · 미술칼럼니스트',
+    description: `${artistInfo.education}. ${artistInfo.summary}.`,
+    url: `${siteConfig.siteUrl}/`,
+    image: `${siteConfig.siteUrl}/images/artistimage.jpg`,
+    email: `mailto:${artistInfo.email}`,
+    sameAs: [artistInfo.facebook],
+    workLocation: {
+      '@type': 'Place',
+      name: '에제르화실',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: artistInfo.address,
+        addressCountry: 'KR',
+      },
+    },
+  },
+];
+
+const structuredData = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : defaultJsonLd;
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content={keywords} />
+  <meta name="author" content={siteConfig.author} />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href={canonicalUrl} />
+
+  {siteConfig.googleSiteVerification && (
+    <meta name="google-site-verification" content={siteConfig.googleSiteVerification} />
+  )}
+  {siteConfig.naverSiteVerification && (
+    <meta name="naver-site-verification" content={siteConfig.naverSiteVerification} />
+  )}
+
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={siteConfig.siteName} />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={absoluteOgImage} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={absoluteOgImage} />
+
+  <link rel="icon" href="/images/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  {structuredData.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+</head>
+<body class="min-h-screen bg-white text-neutral-900 selection:bg-neutral-100">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-neutral-50/95 backdrop-blur-md z-40 border-b border-neutral-200/60" aria-label="주 메뉴">
+    <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+      <a href="/" class="flex flex-col">
+        <span class="text-xl font-light tracking-[0.3em] uppercase text-neutral-900">{artistInfo.engName}</span>
+        <span class="text-[10px] tracking-widest text-neutral-400 mt-1 uppercase font-medium">Grace &amp; Praise · 화가 {artistInfo.name}</span>
+      </a>
+      <div class="hidden md:flex gap-10 text-[13px] font-medium tracking-widest">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={activeNav === item.id ? 'page' : undefined}
+            class={`transition-all duration-300 ${
+              activeNav === item.id
+                ? 'text-black border-b border-black pb-1'
+                : 'text-neutral-500 hover:text-neutral-900'
+            }`}
+          >
+            {item.name}
+          </a>
+        ))}
+      </div>
+      <button
+        id="mobile-menu-open"
+        type="button"
+        class="md:hidden p-2 text-neutral-800"
+        aria-label="메뉴 열기"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-[100] bg-white hidden flex-col">
+    <div class="h-20 flex items-center justify-end px-6">
+      <button id="mobile-menu-close" type="button" class="p-2" aria-label="메뉴 닫기">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 flex flex-col items-center justify-center gap-10">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class={`text-3xl font-extralight tracking-widest uppercase ${
+            activeNav === item.id ? 'text-black underline underline-offset-8' : 'text-neutral-700'
+          }`}
+        >
+          {item.name}
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="pt-40 pb-24 max-w-7xl mx-auto px-6">
+    <slot />
+  </main>
+
+  <!-- Scroll to Top -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    aria-label="맨 위로 이동"
+    class="fixed bottom-10 right-10 p-4 bg-white border border-neutral-100 shadow-xl rounded-full z-30 transition-all duration-500 opacity-0 pointer-events-none"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-neutral-400"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+  </button>
+
+  <!-- Footer -->
+  <footer class="bg-neutral-50 text-neutral-500 border-t border-neutral-200/60">
+    <div class="max-w-7xl mx-auto px-6 py-20">
+      <div class="grid md:grid-cols-3 gap-16">
+        <div class="space-y-6">
+          <p class="text-sm font-light tracking-[0.3em] uppercase text-neutral-900">{artistInfo.engName}</p>
+          <p class="text-xs text-neutral-400 font-light leading-relaxed">
+            "다 표현 못해도 나 표현하리라"<br />
+            예술을 통해 하나님의 영광과 평안의 메시지를 세상에 전합니다.
+          </p>
+        </div>
+        <div class="space-y-6">
+          <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-neutral-400">Quick Menu</p>
+          <div class="flex flex-col gap-3 text-[11px] tracking-widest uppercase">
+            {navItems.map((m) => (
+              <a href={m.href} class="text-neutral-500 hover:text-neutral-900 text-left transition-colors">
+                {m.name}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div class="space-y-6">
+          <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-neutral-400">Connect</p>
+          <p class="text-[10px] text-neutral-400 font-light leading-relaxed mb-4">
+            {artistInfo.address}<br />
+            {artistInfo.phone}<br />
+            {artistInfo.email}
+          </p>
+          <div class="flex gap-4">
+            <a href={artistInfo.facebook} target="_blank" rel="noopener noreferrer" aria-label="페이스북" class="text-neutral-400 hover:text-neutral-900 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href={`mailto:${artistInfo.email}`} aria-label="이메일" class="text-neutral-400 hover:text-neutral-900 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-20 pt-10 border-t border-neutral-200/60 text-[10px] text-neutral-300 tracking-[0.4em] uppercase text-center">
+        © 2026 {artistInfo.engName}. All Grace to God.
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (() => {
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const menu = document.getElementById('mobile-menu');
+      const scrollBtn = document.getElementById('scroll-top-btn');
+
+      if (openBtn && closeBtn && menu) {
+        openBtn.addEventListener('click', () => {
+          menu.classList.remove('hidden');
+          menu.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+        closeBtn.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          menu.classList.remove('flex');
+          document.body.style.overflow = '';
+        });
+      }
+
+      if (scrollBtn) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 400) {
+            scrollBtn.classList.remove('opacity-0', 'pointer-events-none');
+            scrollBtn.classList.add('opacity-100');
+          } else {
+            scrollBtn.classList.add('opacity-0', 'pointer-events-none');
+            scrollBtn.classList.remove('opacity-100');
+          }
+        });
+        scrollBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
