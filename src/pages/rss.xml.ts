@@ -65,7 +65,7 @@ ${items
       <description>${escapeXml(item.description)}</description>
     </item>`
   )
-  .join('
+ .join('\n')}
 ')}
   </channel>
 </rss>
